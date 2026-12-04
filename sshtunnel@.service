@@ -12,6 +12,7 @@ ExecStart=/usr/bin/ssh -N -T \
     -o ServerAliveInterval=15 \
     -o ServerAliveCountMax=3 \
     -o StrictHostKeyChecking=yes \
+    ${SSH_OPTS} \
     -p ${SSH_PORT} \
     -R ${REMOTE_BIND}:${REMOTE_PORT}:${LOCAL_HOST}:${LOCAL_PORT} \
     -i ${SSH_ID} \
