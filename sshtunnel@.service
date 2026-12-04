@@ -1,0 +1,24 @@
+[Unit]
+Description=SSH Tunnel (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/sshtunnel/%i.conf
+
+ExecStart=/usr/bin/ssh -N -T \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=15 \
+    -o ServerAliveCountMax=3 \
+    -o StrictHostKeyChecking=yes \
+    -p ${SSH_PORT} \
+    -R ${REMOTE_BIND}:${REMOTE_PORT}:${LOCAL_HOST}:${LOCAL_PORT} \
+    -i ${SSH_ID} \
+    ${SSH_USER}@${SSH_HOST}
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
