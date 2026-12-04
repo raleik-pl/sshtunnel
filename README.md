@@ -3,7 +3,7 @@ a reliable SSH reverse tunnel systemd unit
 
 put `sshtunnel@.service` in `/etc/systemd/system`
 
-put conf file in `/etc/sshtunnel/` (create directory first
+put conf file in `/etc/sshtunnel/` (create directory first)
 
 see the example files for config details
 
